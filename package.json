@@ -1,6 +1,6 @@
 {
   "name": "mavvix-elsawah-home-nursing",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
@@ -8,7 +8,8 @@
     "start": "next start",
     "password": "node --env-file-if-exists=.env lib/password.cjs",
     "test": "node --test tests/*.test.cjs",
-    "import-media": "node --env-file-if-exists=.env lib/import-media.cjs"
+    "import-media": "node --env-file-if-exists=.env lib/import-media.cjs",
+    "seed": "node --env-file-if-exists=.env lib/seed.cjs"
   },
   "engines": {
     "node": ">=22.13.0"
