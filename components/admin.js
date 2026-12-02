@@ -21,7 +21,7 @@ if(!state)return null;
 const c=state.config,collections=['slides','services','plans','areas','sections','pages','faqs','articles'];
 const bilingual=(title,value,fn,multi=false)=><fieldset className="bilingual"><legend>{title}</legend>{['ar','en'].map(l=><label key={l}>{l==='ar'?'العربية':'English'}{multi?<textarea dir={l==='ar'?'rtl':'ltr'} value={value[l]} onChange={e=>fn({...value,[l]:e.target.value})}/>:<input dir={l==='ar'?'rtl':'ltr'} value={value[l]} onChange={e=>fn({...value,[l]:e.target.value})}/>}</label>)}</fieldset>;
 const image=(value,fn)=><label>{t('الصورة','Image')}<select value={value} onChange={e=>fn(e.target.value)}><option value="">{t('بدون صورة','No image')}</option><option value="/logo.svg">Logo</option>{c.media.map(m=><option key={m.url} value={m.url}>{m.label}</option>)}</select>{value&&<img className="media-preview" src={value} alt=""/>}</label>;
-function add(){edit(c=>{const x={id:'item-'+Date.now().toString(36),title:pair(),description:pair(),icon:'heart',image:'',enabled:false};if(['articles','pages'].includes(active))x.body=pair();c[active].push(x)})}
+function add(){edit(c=>{const x={id:'item-'+Date.now().toString(36),title:pair(),description:pair(),icon:'heart',image:'',enabled:false};if(['articles','pages','services'].includes(active))x.body=pair();c[active].push(x)})}
 function move(i,d){edit(c=>{const a=c[active],j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]})}
 const editing=collections.includes(active);
 const stats=statuses.map((s,i)=>({s,label:ar?arStatus[i]:s,n:bookings.filter(x=>x.status===s).length}));
