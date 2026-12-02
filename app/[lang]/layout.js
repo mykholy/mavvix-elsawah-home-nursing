@@ -1,0 +1,1 @@
+import {notFound} from 'next/navigation';import '../globals.css';export const dynamic='force-dynamic';export default async function Layout({children,params}){const {lang}=await params;if(!['ar','en'].includes(lang))notFound();return <html lang={lang} dir={lang==='ar'?'rtl':'ltr'}><body>{children}</body></html>}

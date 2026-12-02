@@ -1,0 +1,1 @@
+export default function robots(){const b=process.env.SITE_URL;return {rules:{userAgent:'*',allow:b?'/':undefined,disallow:b?['/ar/admin','/en/admin','/api/','/ar/track','/en/track']:'/'},...(b?{sitemap:b+'/sitemap.xml'}:{})}}

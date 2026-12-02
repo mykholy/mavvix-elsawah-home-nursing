@@ -1,3 +1,24 @@
-# Khaled Elsawah Home Nursing
+# Khaled Elsawah Home Nursing — V3
+Production-oriented bilingual React/Next.js App Router, Node 22.13+ SQLite, Lucide icons and CMS. Scope: Dakahlia only, home nursing requests (not an emergency or medical record system).
 
-Bilingual React / Next.js website and persistent CMS. Production configuration and delivery gates will be documented with the implementation.
+## Local startup
+```bash
+npm install
+npm run password
+npm test
+npm run dev
+```
+Routes: /ar, /en, /ar/admin, /en/admin. No default admin password. Set a unique password of at least 14 characters, in a private terminal. The password prompt is visible. Use a fresh V3 data directory; the schema differs from V2. Never commit SQLite, media uploads, .env or secrets.
+
+## Production
+Set SITE_URL to the actual HTTPS origin (no trailing slash), DATA_DIR to an absolute persistent directory outside the repo, SECURE_COOKIE=1, NODE_ENV=production. Keep these environment variables consistent across password, build and start processes. Run npm install, npm test, npm run build, npm start. Use a single persistent Node process behind HTTPS; do not deploy to ephemeral serverless storage. Without SITE_URL the public pages are noindex. No account is preconfigured and no fake booking data is seeded. Reverse proxy must set trusted X-Forwarded-For and enforce request size/rate limits. Back up the data directory and test restore before launch.
+
+## What is included
+- Bilingual RTL/LTR top bar, sticky navigation, 3 slides, 9 reorderable home sections, seven service detail routes, plans, searchable coverage, FAQ, articles and generic custom pages, contact, mobile call/booking bar and WhatsApp.
+- Three-step request with service, duration, district, preferred date/time, contact, address and consent. Reference number plus phone verification for status tracking; not automatic confirmation.
+- Admin: 16 modules, real request counts/search/filter/status/delete, media upload, bilingual CRUD for content collections, section order/visibility, custom pages, branding/contact, website copy and SEO, work days/windows, audit log, revision conflict protection.
+- SSR page metadata, canonical/hreflang, sitemap, robots, OpenGraph, local structured data. Service/area availability and quote confirmed by operator.
+- Password scrypt, hashed sessions, HttpOnly cookies, origin checks, request validation, rate limits, protected mutations and basic upload signature validation.
+
+## Known limitations and delivery gates
+This is a new V3 implementation using V2's supplied business content, not a byte-for-byte upload of the V2 ZIP. The original raster assets were not transferred by the text-only repository workflow; the included vector branding and illustrations are functional visual assets, not verified staff photos. Upload rights-approved images through CMS and select them for slides/services. Confirm logo, actual team qualifications, prices, service coverage (district list is proposed), phone/WhatsApp, legal privacy and retention policies with the operator. Articles are organizational guidance and need operator approval; no clinical claims or fake testimonials. Some interface labels, navigation structure, process steps and layouts remain code-defined; there is no freeform drag-and-drop builder. Schedule controls preferred request windows, not staffing capacity. One administrator account, no staff assignment directory, no payment or automatic notifications. The public repository contains code and public business information only; change to private if desired. Before production: dependency lockfile, successful Next.js build, browser E2E (both locales and mobile), security review, backup/restore, HTTPS and actual server deployment. Do not accept clinical records or sensitive images through this site.
