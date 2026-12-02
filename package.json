@@ -1,6 +1,6 @@
 {
   "name": "mavvix-elsawah-home-nursing",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
@@ -23,6 +23,7 @@
     "@fontsource/tajawal": "^5.2.0",
     "@fontsource-variable/manrope": "^5.2.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "sanitize-html": "^2.17.0"
   }
 }
