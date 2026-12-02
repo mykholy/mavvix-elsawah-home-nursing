@@ -1,0 +1,1 @@
+Four WebP assets from the requested V3.3 media pack. hero.webp and elderly.webp are AI illustrations, not photographs of actual staff or patients. care.webp and home.webp are supplied promotional artwork; confirm publication rights with the owner. The one-time seeder copies these into persistent media storage. No customer records are included.
